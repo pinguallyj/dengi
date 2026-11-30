@@ -151,6 +151,34 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 12px;font-size:13.5px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
 .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chip .cdot{width:8px;height:8px;border-radius:50%}
+.chips.scroll{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}
+.chips.scroll::-webkit-scrollbar{display:none}
+.chips.scroll .chip{flex:none}
+a.btn{color:var(--ink);text-decoration:none}
+
+/* итог месяца: столбик «как в чеке» */
+.flow .sum span:first-child small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+.flow .sum b,.flow .sum .num{white-space:nowrap}
+.flow .sub{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:14px 0 2px}
+/* строка категории — кликабельна, ведёт в операции */
+button.cat{width:100%;background:none;border:0;border-top:1px solid var(--line);text-align:left;cursor:pointer;font:inherit;color:inherit;padding-inline:0}
+button.cat:first-of-type{border-top:0}
+button.cat:hover .nm span{text-decoration:underline;text-underline-offset:3px}
+.tag{font-size:11px;font-weight:600;border-radius:6px;padding:1px 6px;background:var(--warn-soft);color:var(--warn);margin-left:2px;white-space:nowrap}
+.tag.calm{background:var(--sunk);color:var(--muted)}
+.divider{font-size:12px;color:var(--muted);padding:12px 0 2px;border-top:1px dashed var(--line);margin-top:6px}
+details.card > summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+details.card > summary::-webkit-details-marker{display:none}
+details.card > summary h2{font-size:16px;font-weight:700}
+details.card > summary::after{content:"›";color:var(--muted);font-size:20px;line-height:1;transition:transform .15s}
+details.card[open] > summary::after{transform:rotate(90deg)}
+details.card[open] > summary{margin-bottom:12px}
+.linkcard{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.linkcard .t{flex:1;min-width:0}
+.linkcard .t b{display:block;font-weight:600}
+.linkcard .t small{color:var(--muted);font-size:12.5px}
+.linkcard::after{content:"›";color:var(--muted);font-size:22px}
+.back{display:inline-flex;align-items:center;gap:4px;text-decoration:none;color:var(--accent);font-weight:600;font-size:14px}
 
 /* money */
 .big{font-family:var(--f-display);font-weight:700;font-size:clamp(24px,6.5vw,30px);letter-spacing:-.02em;line-height:1.15}
@@ -200,7 +228,7 @@ textarea{min-height:150px;resize:vertical;font-size:13px;font-family:ui-monospac
 /* tabs + fab */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);
   padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));display:flex;justify-content:center}
-.tabs .in{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;width:100%;max-width:620px}
+.tabs .in{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;width:100%;max-width:620px}
 .tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:var(--muted);font-size:10.5px;font-weight:600;padding:6px 2px;border-radius:10px}
 .tabs a svg{width:22px;height:22px}
 .tabs a.on{color:var(--accent)}
@@ -261,10 +289,8 @@ textarea{min-height:150px;resize:vertical;font-size:13px;font-family:ui-monospac
   <div class="in">
     <a href="#month" data-tab="month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9m6 10V5m6 14v-7m4 7H2"/></svg>Месяц</a>
     <a href="#history" data-tab="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Операции</a>
-    <a href="#money" data-tab="money"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/></svg>Накопления</a>
+    <a href="#money" data-tab="money"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/></svg>Деньги</a>
     <a href="#plan" data-tab="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l1 2h3v14H5V6h3z"/><path d="M9 12l2 2 4-4"/></svg>План</a>
-    <a href="#wish" data-tab="wish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"/></svg>Хочу</a>
-    <a href="#import" data-tab="import"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></svg>Импорт</a>
   </div>
 </nav>
 
@@ -404,6 +430,8 @@ function creditRemaining(cr,fromM){
   for(let i=mIdx(fromM); i<=mIdx(end); i++) s+=creditFor(cr,fromIdx(i));
   return s;
 }
+/* Сколько ещё платить с этого месяца, не считая платежа, уже отмеченного оплаченным */
+function creditLeft(cr,m){ m=m||curM(); return creditRemaining(cr,m)-(txMap['fx_'+m+'_'+cr.id]?creditFor(cr,m):0); }
 function incomeExpected(inc,m){ return inc.perWeek ? Number(inc.amount||0)*Number(inc.perWeek)*daysIn(m)/7 : Number(inc.amount||0); }
 function stats(m){
   const list = txs().filter(t=>t.d && t.d.slice(0,7)===m);
@@ -421,7 +449,13 @@ function stats(m){
   const unplanned = EXP.filter(c=>!OWN.has(c.id)&&!Number(limits[c.id]||0)).reduce((s,c)=>s+(byCat[c.id]||0),0);
   const cm=curM(); let frac=1, day=daysIn(m), state='past';
   if(m===cm){ day=new Date().getDate(); frac=day/daysIn(m); state='now'; } else if(mIdx(m)>mIdx(cm)){ frac=0; day=0; state='future'; }
+  // регулярный доход — то, что заведено в «Плане» (зарплата, стипендия, переводы); всё остальное — разовое (возвраты долгов, кэшбек)
+  const regIds = new Set((cfg.incomes||[]).map(i=>i.id));
+  const incReg = inc.filter(t=>regIds.has(t.c)).reduce((s,t)=>s+Number(t.a||0),0);
+  const oneBy = {}; inc.filter(t=>!regIds.has(t.c)).forEach(t=>oneBy[t.c]=(oneBy[t.c]||0)+Number(t.a||0));
+  const fixedSpent = byCat.fixed||0, creditSpent = byCat.credit||0;
   return {list,exp,inc,byCat,incBy,expTotal:sum(exp),incTotal:sum(inc),fixedPlan,creditPlan,varPlan,incPlan,varSpent,unplanned,healthPlan,healthSpent,frac,day,state,
+    incReg,incOne:sum(inc)-incReg,oneBy,fixedSpent,creditSpent,
     savePlan: incPlan-fixedPlan-creditPlan-varPlan-healthPlan};
 }
 function verdict(S,m){
@@ -453,104 +487,108 @@ function requestRender(){
 document.addEventListener('focusout',()=>{ setTimeout(()=>{ if(renderPending){ const ae=document.activeElement; if(!(ae && $('#view').contains(ae) && /INPUT|SELECT|TEXTAREA/.test(ae.tagName))){ renderPending=false; render(); } } },0); });
 
 function tab(){ const h=(location.hash||'').slice(1); return ['month','history','money','wish','plan','import'].includes(h)?h:'month'; }
+/* «Хочу» и «Импорт» больше не отдельные вкладки: открываются из «Деньги» и «Операции» */
+const PARENT = {wish:'money', import:'history'};
 function render(){
-  const t=tab();
-  document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.tab===t));
+  const t=tab(), tt=PARENT[t]||t;
+  document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.tab===tt));
   $('#mlabel').textContent = mLabel(viewM);
   $('#mswitch').hidden = !(t==='month'||t==='history');
   const v=$('#view');
   if(!cfg){ v.innerHTML='<div class="card empty"><b>Загружаю твои цифры</b>Секунду — подтягиваю план и операции.</div>'; return; }
-  if(t!=='money' && !(cfg.incomes||[]).length && !Object.keys(txMap).length && !(cfg.bal&&cfg.bal.updated)){ v.innerHTML='<div class="card empty"><b>Здесь пока пусто</b>Если у тебя есть файл копии — открой «Накопления» и нажми «Загрузить копию». Или заполни всё во вкладке «План».</div><a class="btn primary block" href="#money" style="text-align:center;text-decoration:none">Загрузить копию</a>'; return; }
+  if(t!=='plan' && !(cfg.incomes||[]).length && !Object.keys(txMap).length && !(cfg.bal&&cfg.bal.updated)){ v.innerHTML='<div class="card empty"><b>Здесь пока пусто</b>Если у тебя есть файл копии — открой «План» и внизу нажми «Загрузить копию». Или заполни доходы и лимиты там же.</div><a class="btn primary block" href="#plan" style="text-align:center;text-decoration:none">Открыть «План»</a>'; return; }
   v.innerHTML = ({month:vMonth,history:vHistory,money:vMoney,wish:vWish,plan:vPlan,import:vImport})[t]();
+  if(t==='history'){ const on=v.querySelector('.chips.scroll .chip.on'); if(on) on.parentNode.scrollLeft=Math.max(0,on.offsetLeft-on.parentNode.offsetLeft-16); }
 }
 function catDot(id){ return '<i class="cdot" style="background:var(--c-'+(ALLCATS[id]&&INC.find(c=>c.id===id)?'inc':id)+')"></i>'; }
 
 function vMonth(){
-  const m=viewM, S=stats(m), V=verdict(S,m), L=cfg.limits||{};
+  const m=viewM, S=stats(m), V=verdict(S,m), L=cfg.limits||{}, mon=MG[Number(m.slice(5))-1];
+  // 1. Вердикт: укладываюсь ли в лимиты на жизнь
   let h='<section class="verdict '+V.cls+'"><div class="state"><i class="dot"></i>'+esc(V.state)+'</div><h1>'+esc(V.h)+'</h1><p>'+esc(V.p)+'</p>';
   if(V.perDay!=null){
-    h+='<div class="perday"><span class="pill">Можно тратить <b class="num">'+money(V.perDay)+'</b> в день</span><span class="pill num">Осталось '+V.daysLeft+' дн.</span>';
+    h+='<div class="perday">'+(V.perDay>0?'<span class="pill">Можно тратить <b class="num">'+money(V.perDay)+'</b> в день</span>':'')+'<span class="pill num">Осталось '+V.daysLeft+' дн.</span>';
     const sal=(cfg.incomes||[]).find(i=>i.id==='salary');
     if(sal && sal.day && S.state==='now' && !S.incBy.salary && S.day<sal.day) h+='<span class="pill">До зарплаты <b class="num">'+(sal.day-S.day)+' дн.</b></span>';
     h+='</div>';
   }
   h+='</section>';
+  if(S.state==='future') return h+monthDue(m,S);
 
-  h+='<div><div class="trio"><div class="card"><div class="label">Пришло</div><div class="v num">'+money(S.incTotal)+'</div></div>'+
-     '<div class="card"><div class="label">Ушло</div><div class="v num">'+money(S.expTotal)+'</div></div>'+
-     '<div class="card"><div class="label">Разница</div><div class="v num" style="color:var(--'+(S.incTotal-S.expTotal>=0?'good':'bad')+')">'+(S.incTotal-S.expTotal>=0?'+':'−')+money(Math.abs(S.incTotal-S.expTotal))+'</div></div></div>'+
-     '<div class="planline">По плану в этом месяце отложить: <b class="num" style="color:var(--ink)">'+money(S.savePlan)+'</b></div></div>';
+  // 2. Итог месяца — один столбик, который сходится
+  const fc=S.fixedSpent+S.creditSpent, own=S.incReg-fc-S.varSpent-S.healthSpent, total=own+S.incOne;
+  const sg=v=>(v>=0?'+':'−')+money(Math.abs(v));
+  const regNames=(cfg.incomes||[]).map(i=>i.name.toLowerCase()).join(', ');
+  h+='<section class="card flow"><div class="sec-h"><h2>Итог '+(S.state==='now'?'на сегодня':'месяца')+'</h2><span class="small muted">'+esc(mLabel(m))+'</span></div>'+
+    '<div class="sum"><span>Доход<small>'+esc(regNames)+'</small></span><b class="num" style="color:var(--good)">+'+money(S.incReg)+'</b></div>'+
+    '<div class="sum"><span>Квартира и кредиты</span><b class="num">−'+money(fc)+'</b></div>'+
+    '<div class="sum"><span>На жизнь</span><b class="num">−'+money(S.varSpent)+'</b></div>'+
+    (S.healthSpent?'<div class="sum"><span>Здоровье</span><b class="num">−'+money(S.healthSpent)+'</b></div>':'')+
+    '<div class="sum total"><span>Осталось из своих</span><span class="num" style="color:var(--'+(own>=0?'good':'bad')+')">'+sg(own)+'</span></div>';
+  if(S.incOne){
+    h+='<div class="sub">Разовые поступления</div>';
+    Object.entries(S.oneBy).sort((a,b)=>b[1]-a[1]).forEach(([c,a])=>{ h+='<div class="sum"><span>'+esc(ALLCATS[c]?.name||c)+'</span><b class="num" style="color:var(--good)">+'+money(a)+'</b></div>'; });
+    h+='<div class="sum total"><span>С разовыми</span><span class="num" style="color:var(--'+(total>=0?'good':'bad')+')">'+sg(total)+'</span></div>';
+  }
+  h+='<p class="small muted" style="margin:10px 0 0">Разовые — не доход: возвращённый долг это твои же деньги. Поэтому главная строка — «Осталось из своих».'+(S.savePlan?' По плану в месяц должно оставаться <b class="num" style="color:var(--ink)">'+money(S.savePlan)+'</b>.':'')+'</p></section>';
 
-  // категории с лимитом
-  const planned = EXP.filter(c=>!OWN.has(c.id)&&Number(L[c.id]||0)>0);
-  h+='<section class="card"><div class="sec-h"><h2>На жизнь</h2><span class="small muted num">'+money(S.varSpent)+' из '+money(S.varPlan)+'</span></div>';
-  if(!planned.length) h+='<div class="note">Лимитов пока нет. Задай их во вкладке «План».</div>';
-  planned.forEach(c=>{
-    const lim=Number(L[c.id]), sp=S.byCat[c.id]||0, w=Math.min(100,sp/lim*100);
-    const cls = sp>lim?'bad':(S.state==='now' && sp>lim*S.frac*1.15 ? 'warn':'');
-    h+='<div class="cat"><div class="nm">'+catDot(c.id)+'<span>'+esc(c.name)+'</span></div><div class="amt num">'+money(sp)+' <small>/ '+nf.format(lim)+'</small></div>'+
-       '<div class="bar"><i class="'+cls+'" style="width:'+w+'%"></i>'+(S.state==='now'?'<span class="pace" style="left:calc('+(S.frac*100)+'% - 1px)"></span>':'')+'</div></div>';
+  // 3. На жизнь — все категории, включая те, у которых нет лимита (сумма строк = цифра в вердикте)
+  const rows=EXP.filter(c=>!OWN.has(c.id) && ((S.byCat[c.id]||0)>0 || Number(L[c.id]||0)>0))
+    .sort((a,b)=>(S.byCat[b.id]||0)-(S.byCat[a.id]||0));
+  h+='<section class="card"><div class="sec-h"><h2>На жизнь</h2><span class="small muted num">'+money(S.varSpent)+(S.varPlan?' из '+money(S.varPlan):'')+'</span></div>';
+  if(!rows.length) h+='<div class="empty"><b>Пока нет трат за '+esc(MN[Number(m.slice(5))-1].toLowerCase())+'</b>Нажми «+» и запиши первую.</div>';
+  rows.forEach(c=>{
+    const lim=Number(L[c.id]||0), sp=S.byCat[c.id]||0, n=S.exp.filter(t=>t.c===c.id).length;
+    let right, bar='';
+    if(lim){
+      const cls = sp>lim?'bad':(S.state==='now' && sp>lim*S.frac*1.15 ? 'warn':'');
+      right=money(sp)+' <small>/ '+nf.format(lim)+'</small>';
+      bar='<div class="bar"><i class="'+cls+'" style="width:'+Math.min(100,sp/lim*100)+'%"></i>'+(S.state==='now'?'<span class="pace" style="left:calc('+(S.frac*100)+'% - 1px)"></span>':'')+'</div>';
+    } else right=money(sp)+' <span class="tag">без лимита</span>';
+    h+='<button type="button" class="cat" data-act="catgo" data-c="'+c.id+'"><div class="nm">'+catDot(c.id)+'<span>'+esc(c.name)+'</span></div><div class="amt num">'+right+'</div>'+bar+'</button>';
   });
-  if(planned.length && S.state==='now') h+='<div class="legend"><i></i>отметка — сколько «положено» к сегодняшнему дню</div>';
+  if(S.unplanned>0) h+='<div class="note" style="margin-top:10px">Без лимита ушло <b class="num" style="color:var(--ink)">'+money(S.unplanned)+'</b> — поэтому общий итог больше суммы лимитов, даже если каждая полоска зелёная. Поставь им лимит в «Плане».</div>';
+  if(rows.some(c=>Number(L[c.id]||0)) && S.state==='now') h+='<div class="legend"><i></i>отметка — сколько «положено» к сегодняшнему дню</div>';
+  if(S.healthSpent || S.healthPlan){
+    const n=S.exp.filter(t=>t.c==='health').length;
+    h+='<div class="divider">Не входит в лимит</div><button type="button" class="cat" data-act="catgo" data-c="health"><div class="nm">'+catDot('health')+'<span>Здоровье</span></div><div class="amt num">'+money(S.healthSpent)+(S.healthPlan?' <small>/ '+nf.format(S.healthPlan)+'</small>':'')+'</div></button>';
+  }
   h+='</section>';
 
-  // здоровье — отдельно, на статус не влияет
-  const hl=S.exp.filter(t=>t.c==='health').sort((a,b)=>(b.d||'').localeCompare(a.d||'')||Number(b.t||0)-Number(a.t||0));
-  if(hl.length || S.healthPlan){
-    const hp=S.healthPlan, hs=S.healthSpent;
-    h+='<section class="card"><div class="sec-h"><h2>Здоровье</h2><span class="small muted num">'+money(hs)+(hp?' из '+money(hp):'')+'</span></div>'+
-       '<p class="small muted" style="margin:0 0 6px">На статус не влияет: на этом не экономят. Но деньги это реальные — они учтены в «Ушло» и в том, сколько получится отложить.</p>';
-    if(hp) h+='<div class="bar" style="margin-bottom:6px"><i class="'+(hs>hp?'warn':'')+'" style="width:'+Math.min(100,hs/hp*100)+'%"></i></div>'+
-       (hs>hp?'<p class="small" style="margin:0 0 6px;color:var(--warn)">Резерв на здоровье превышен на '+money(hs-hp)+' — это уйдёт из того, что планировал отложить.</p>':'');
-    hl.forEach(t=>{ h+='<button type="button" class="tx" data-act="edit" data-id="'+esc(t.id)+'"><span class="cdot" style="background:var(--c-health)"></span><span class="t"><b>'+esc(t.n||'Здоровье')+'</b><small>'+esc(dLabel(t.d))+'</small></span><span class="a num">−'+money(t.a)+'</span></button>'; });
+  // 4. Крупные траты — отдельные покупки, а не повтор категорий
+  const big=S.exp.filter(t=>t.c!=='fixed'&&t.c!=='credit').sort((a,b)=>Number(b.a)-Number(a.a)).slice(0,5);
+  if(big.length){
+    h+='<section class="card"><div class="sec-h"><h2>Самые крупные траты</h2></div>';
+    big.forEach(t=>{ h+='<button type="button" class="tx" data-act="edit" data-id="'+esc(t.id)+'" style="border:0;padding-inline:0;border-top:1px solid var(--line);border-radius:0;margin:0"><span class="cdot" style="background:var(--c-'+t.c+')"></span><span class="t"><b>'+esc(t.n||ALLCATS[t.c]?.name||'')+'</b><small>'+esc(dLabel(t.d))+' · '+esc(ALLCATS[t.c]?.name||'')+'</small></span><span class="a num">−'+money(t.a)+'</span></button>'; });
     h+='</section>';
   }
-
-  // вне плана
-  const un = EXP.filter(c=>!OWN.has(c.id) && !Number(L[c.id]||0) && S.byCat[c.id]);
-  if(un.length){
-    h+='<section class="card leak"><div class="sec-h"><h2>Вне плана</h2><span class="small num" style="color:var(--bad);font-weight:700">'+money(S.unplanned)+'</span></div>'+
-       '<p class="small muted" style="margin:0 0 6px">Эти траты не заложены ни в один лимит. Обычно деньги «пропадают» именно здесь.</p>';
-    un.sort((a,b)=>(S.byCat[b.id]||0)-(S.byCat[a.id]||0)).forEach(c=>{
-      h+='<div class="cat"><div class="nm">'+catDot(c.id)+'<span>'+esc(c.name)+'</span></div><div class="amt num">'+money(S.byCat[c.id])+'</div></div>';
-    });
-    h+='</section>';
-  }
-
-  // куда утекает: топ по заметкам
-  const top={}; S.exp.filter(t=>t.c!=='fixed'&&t.c!=='credit'&&!OWN.has(t.c)).forEach(t=>{ const k=(t.n||ALLCATS[t.c]?.name||'Без заметки').trim(); const kk=k.toLowerCase(); top[kk]=top[kk]||{n:k,a:0,c:0,cat:t.c}; top[kk].a+=Number(t.a||0); top[kk].c++; });
-  const topL=Object.values(top).sort((a,b)=>b.a-a.a).slice(0,6);
-  h+='<section class="card"><div class="sec-h"><h2>Куда ушло больше всего</h2></div>';
-  if(!topL.length) h+='<div class="empty"><b>Пока нет трат за '+esc(MN[Number(m.slice(5))-1].toLowerCase())+'</b>Нажми «+» и запиши первую — или загрузи выписку во вкладке «Импорт».</div>';
-  topL.forEach(x=>{ h+='<div class="chk"><div class="cdot" style="background:var(--c-'+x.cat+')"></div><div class="t"><b>'+esc(x.n)+'</b><small>'+x.c+' '+plural(x.c,'раз','раза','раз')+' · '+esc(ALLCATS[x.cat]?.name||'')+'</small></div><div class="a num">'+money(x.a)+'</div></div>'; });
-  h+='</section>';
-
-  // обязательные
-  const fx=(cfg.fixed||[]).map(f=>({id:f.id,name:f.name,amount:Number(f.amount||0),cat:'fixed',sub:f.day?('до '+f.day+' числа'):'каждый месяц'}));
-  const cr=(cfg.credits||[]).map(c=>({id:c.id,name:c.name,amount:creditFor(c,m),cat:'credit',sub:(c.day||22)+' '+MG[Number(m.slice(5))-1]+(creditEnd(c)?' · до '+mShort(creditEnd(c)):'')})).filter(c=>c.amount>0);
-  const all=[...fx,...cr];
+  return h+monthDue(m,S);
+}
+/* Платежи и поступления месяца — один чек-лист */
+function monthDue(m,S){
+  const mon=MG[Number(m.slice(5))-1];
+  const fx=(cfg.fixed||[]).map(f=>({id:f.id,name:f.name,amount:Number(f.amount||0),cat:'fixed',sub:f.day?('до '+f.day+' '+mon):'каждый месяц'}));
+  const cr=(cfg.credits||[]).map(c=>({id:c.id,name:c.name,amount:creditFor(c,m),cat:'credit',sub:(c.day||22)+' '+mon+(creditEnd(c)?' · до '+mShort(creditEnd(c)):'')})).filter(c=>c.amount>0);
+  const all=[...fx,...cr], incs=cfg.incomes||[];
+  if(!all.length && !incs.length) return '';
+  const paidSum=all.filter(x=>txMap['fx_'+m+'_'+x.id]).reduce((s,x)=>s+x.amount,0), planSum=all.reduce((s,x)=>s+x.amount,0);
+  let h='<section class="card"><div class="sec-h"><h2>Платежи и поступления</h2></div>';
   if(all.length){
-    const paidSum = all.filter(x=>txMap['fx_'+m+'_'+x.id]).reduce((s,x)=>s+x.amount,0);
-    h+='<section class="card"><div class="sec-h"><h2>Обязательные платежи</h2><span class="small muted num">'+money(paidSum)+' из '+money(S.fixedPlan+S.creditPlan)+'</span></div><div>';
+    h+='<div class="row between" style="margin-bottom:2px"><span class="label">Платежи</span><span class="small muted num">'+(paidSum>=planSum?'всё оплачено':'оплачено '+money(paidSum)+' из '+money(planSum))+'</span></div>';
     all.forEach(x=>{ const on=!!txMap['fx_'+m+'_'+x.id];
       h+='<div class="chk"><button type="button" class="tick'+(on?' on':'')+'" data-act="fxtoggle" data-id="'+esc(x.id)+'" data-cat="'+x.cat+'" data-amt="'+x.amount+'" data-name="'+esc(x.name)+'" aria-pressed="'+on+'" aria-label="Оплачено: '+esc(x.name)+'">'+(on?CHECK:'')+'</button>'+
-         '<div class="t"><b>'+esc(x.name)+'</b><small>'+esc(x.sub)+'</small></div><div class="a num">'+money(x.amount)+'</div></div>'; });
-    h+='</div></section>';
+         '<div class="t"><b'+(on?' style="color:var(--muted)"':'')+'>'+esc(x.name)+'</b><small>'+esc(x.sub)+'</small></div><div class="a num">'+money(x.amount)+'</div></div>'; });
   }
-
-  // доходы
-  if((cfg.incomes||[]).length){
-    h+='<section class="card"><div class="sec-h"><h2>Доходы</h2><span class="small muted num">'+money(S.incTotal)+' из ~'+money(S.incPlan)+'</span></div><div>';
-    (cfg.incomes||[]).forEach(i=>{
-      const got=S.incBy[i.id]||0, exp=incomeExpected(i,m);
-      const cnt=S.inc.filter(t=>t.c===i.id).length;
-      let btn = i.perWeek ? '<button type="button" class="btn" data-act="incquick" data-id="'+esc(i.id)+'">+ '+nf.format(i.amount)+'</button>'
+  if(incs.length){
+    h+='<div class="row between" style="margin:14px 0 2px"><span class="label">Поступления</span><span class="small muted num">'+money(S.incReg)+' из ~'+money(S.incPlan)+'</span></div>';
+    incs.forEach(i=>{
+      const got=S.incBy[i.id]||0, exp=incomeExpected(i,m), cnt=S.inc.filter(t=>t.c===i.id).length;
+      const btn = i.perWeek ? '<button type="button" class="btn" data-act="incquick" data-id="'+esc(i.id)+'">+ '+nf.format(i.amount)+'</button>'
         : (got>=exp? '<span class="small" style="color:var(--good);font-weight:600">Пришла</span>' : '<button type="button" class="btn" data-act="incquick" data-id="'+esc(i.id)+'">Пришла</button>');
       h+='<div class="chk"><div class="t"><b>'+esc(i.name)+'</b><small class="num">'+money(got)+' из '+(i.perWeek?'~':'')+money(exp)+(i.perWeek&&cnt?' · '+cnt+' '+plural(cnt,'перевод','перевода','переводов'):'')+(i.day?' · '+i.day+' числа':'')+'</small></div>'+btn+'</div>';
     });
-    h+='</div></section>';
   }
-  return h;
+  return h+'</section>';
 }
 function plural(n,a,b,c){ const m10=n%10,m100=n%100; if(m10===1&&m100!==11) return a; if(m10>=2&&m10<=4&&(m100<10||m100>=20)) return b; return c; }
 
@@ -561,7 +599,9 @@ function vHistory(){
   else if(histFilter!=='all') list=list.filter(t=>t.c===histFilter);
   list.sort((a,b)=> (b.d||'').localeCompare(a.d||'') || (b.t||0)-(a.t||0));
   const used=[...new Set(S.exp.map(t=>t.c))];
-  let h='<div class="chips">'+[['all','Все'],['exp','Траты'],['inc','Доходы']].map(([k,n])=>'<button type="button" class="chip'+(histFilter===k?' on':'')+'" data-act="hf" data-f="'+k+'">'+n+'</button>').join('')+
+  const tot=list.filter(t=>t.k==='exp').reduce((s,t)=>s+Number(t.a||0),0), tin=list.filter(t=>t.k==='inc').reduce((s,t)=>s+Number(t.a||0),0);
+  let h='<div class="row between"><span class="small muted num">'+list.length+' '+plural(list.length,'операция','операции','операций')+(tot?' · −'+money(tot):'')+(tin?' · +'+money(tin):'')+'</span><a class="btn" href="#import" style="text-decoration:none">Загрузить выписку</a></div>';
+  h+='<div class="chips scroll">'+[['all','Все'],['exp','Траты'],['inc','Доходы']].map(([k,n])=>'<button type="button" class="chip'+(histFilter===k?' on':'')+'" data-act="hf" data-f="'+k+'">'+n+'</button>').join('')+
     used.map(c=>'<button type="button" class="chip'+(histFilter===c?' on':'')+'" data-act="hf" data-f="'+c+'"><i class="cdot" style="background:var(--c-'+c+')"></i>'+esc(ALLCATS[c]?.name||c)+'</button>').join('')+'</div>';
   if(!list.length) return h+'<div class="card empty"><b>Здесь пусто</b>За '+esc(mLabel(viewM).toLowerCase())+' таких операций нет. Нажми «+», чтобы записать.</div>';
   let curD=null, html='';
@@ -577,71 +617,74 @@ function vHistory(){
 function vMoney(){
   const b=cfg.bal||{}, cm=curM();
   const saved=Number(b.freedom||0)+Number(b.piggy||0), total=saved+Number(b.card||0);
-  const owed=(cfg.owed||[]).filter(o=>!o.returned).reduce((s,o)=>s+Number(o.amount||0),0);
-  const debt=(cfg.credits||[]).reduce((s,c)=>s+creditRemaining(c,cm),0);
+  const owedL=(cfg.owed||[]).map((o,i)=>Object.assign({i},o));
+  const owed=owedL.filter(o=>!o.returned).reduce((s,o)=>s+Number(o.amount||0),0);
+  const debt=(cfg.credits||[]).reduce((s,c)=>s+creditLeft(c,cm),0);
+  const g=Number(cfg.goal&&cfg.goal.amount||0);
+
+  // 1. Сколько у меня денег — и сколько «по-настоящему»
   let h='<section class="card"><div class="row between"><div class="label">Всего денег</div><button type="button" class="btn" data-act="bal">Обновить балансы</button></div>'+
     '<div class="big num" style="margin-top:6px">'+money(total)+'</div><div class="small muted">Обновлено '+(b.updated?dLabel(b.updated):'—')+'</div>'+
     '<div class="balgrid"><div><div class="label">Депозит</div><div class="v num">'+money(b.freedom)+'</div></div><div><div class="label">Копилка</div><div class="v num">'+money(b.piggy)+'</div></div><div><div class="label">Карта</div><div class="v num">'+money(b.card)+'</div></div></div>';
+  if(g>0){
+    const p=Math.min(100,saved/g*100), left=g-saved, per=stats(cm).savePlan;
+    h+='<div style="margin-top:14px"><div class="row between small"><span>Цель '+money(g)+' <span class="muted">(депозит + копилка)</span></span><b class="num">'+Math.round(p)+'%</b></div><div class="prog"><i style="width:'+p+'%"></i></div>'+
+      '<div class="small muted" style="margin-top:6px">'+(left>0?'Осталось '+money(left)+(per>0?' · по плану ~'+Math.ceil(left/per)+' '+plural(Math.ceil(left/per),'месяц','месяца','месяцев'):''):'Цель достигнута')+'</div></div>';
+  }
   if(Number(b.piggyTarget)>0){
     const p=Math.min(100,Number(b.piggy||0)/Number(b.piggyTarget)*100), gap=Number(b.piggyTarget)-Number(b.piggy||0);
-    h+='<div style="margin-top:14px"><div class="row between small"><span>Копилка до '+money(b.piggyTarget)+'</span><b class="num" style="color:var(--'+(gap>0?'warn':'good')+')">'+(gap>0?'не хватает '+money(gap):'полная')+'</b></div><div class="prog"><i style="width:'+p+'%"></i></div></div>';
+    h+='<div style="margin-top:12px"><div class="row between small"><span>Копилка до '+money(b.piggyTarget)+'</span><b class="num" style="color:var(--'+(gap>0?'warn':'good')+')">'+(gap>0?'не хватает '+money(gap):'полная')+'</b></div><div class="prog"><i style="width:'+p+'%;background:var(--good)"></i></div></div>';
   }
+  h+='<div style="margin-top:14px"><div class="sum"><span>Тебе должны</span><b class="num" style="color:var(--good)">+'+money(owed)+'</b></div>'+
+    '<div class="sum"><span>Ты должен по рассрочкам</span><b class="num" style="color:var(--bad)">−'+money(debt)+'</b></div>'+
+    '<div class="sum total"><span>Чистыми</span><span class="num">'+money(total+owed-debt)+'</span></div></div></section>';
+
+  // 2. Тебе должны — сверху те, кого ждёшь; вернувшие свёрнуты
+  const wait=owedL.filter(o=>!o.returned), back=owedL.filter(o=>o.returned);
+  const owedRow=o=>'<div class="chk"><button type="button" class="tick'+(o.returned?' on':'')+'" data-act="owedtoggle" data-i="'+o.i+'" aria-pressed="'+!!o.returned+'" aria-label="Вернули: '+esc(o.name)+'">'+(o.returned?CHECK:'')+'</button>'+
+      '<div class="t"><b'+(o.returned?' style="color:var(--muted)"':'')+'>'+esc(o.name)+'</b><small>'+(o.returned?'вернули '+(o.returnedAt?dLabel(o.returnedAt):''):'ждёшь возврата')+'</small></div><div class="a num">'+money(o.amount)+'</div><button type="button" class="x" data-act="owedrm" data-i="'+o.i+'" aria-label="Удалить">×</button></div>';
+  h+='<section class="card"><div class="sec-h"><h2>Тебе должны</h2><button type="button" class="btn" data-act="owedadd">Добавить</button></div>';
+  if(!wait.length) h+='<div class="note">Сейчас никто не должен. Дашь в долг — запиши сюда, чтобы не забыть.</div>';
+  // одинаковые имена — рядом, с итогом по человеку
+  const byName={}; wait.forEach(o=>{ const k=o.name.trim().toLowerCase(); (byName[k]=byName[k]||[]).push(o); });
+  Object.values(byName).sort((a,b)=>b.reduce((s,o)=>s+Number(o.amount),0)-a.reduce((s,o)=>s+Number(o.amount),0)).forEach(gr=>{
+    gr.forEach(o=>h+=owedRow(o));
+    if(gr.length>1) h+='<div class="small muted" style="text-align:right;padding:0 38px 6px 0">'+esc(gr[0].name)+' всего: <b class="num" style="color:var(--ink)">'+money(gr.reduce((s,o)=>s+Number(o.amount),0))+'</b></div>';
+  });
+  if(back.length) h+='<details style="margin-top:6px"><summary class="small muted" style="cursor:pointer;padding:6px 0">Уже вернули: '+back.length+' · '+money(back.reduce((s,o)=>s+Number(o.amount),0))+'</summary>'+back.map(owedRow).join('')+'</details>';
   h+='</section>';
 
-  // цель
-  const g=Number(cfg.goal&&cfg.goal.amount||0);
-  if(g>0){
-    const S=stats(cm), left=g-saved, per=S.savePlan;
-    const p=Math.min(100,saved/g*100);
-    h+='<section class="card"><div class="sec-h"><h2>Цель '+money(g)+'</h2><span class="small muted num">'+Math.round(p)+'%</span></div><div class="prog"><i style="width:'+p+'%"></i></div>'+
-      '<p class="small" style="margin:10px 0 0">'+(left>0?'Осталось '+money(left)+' (депозит + копилка). '+(per>0?'Если откладывать по плану '+money(per)+' в месяц — примерно '+Math.ceil(left/per)+' '+plural(Math.ceil(left/per),'месяц','месяца','месяцев')+'.':'По текущему плану отложить не получается — проверь вкладку «План».'):'Цель достигнута.')+'</p></section>';
-  }
-
-
-  // прогноз на год
-  if((cfg.incomes||[]).length){
-    const P=projection(), e=P.pts[P.pts.length-1], endM=e.m;
-    const diff=e.Bn-e.A;
-    h+='<section class="card" id="proj"><div class="sec-h"><h2>Прогноз на год</h2><span class="small muted">до '+esc(MG[Number(endM.slice(5))-1])+' '+endM.slice(0,4)+'</span></div>'+
-      '<div class="two" style="margin-bottom:12px"><div class="field"><label for="pr-living">На жизнь в месяц</label><input id="pr-living" data-path="proj.living" data-num="1" inputmode="numeric" class="num" value="'+esc(nf.format(P.living))+'"></div>'+
-      '<div class="field"><label for="pr-rate">Ставка депозита, %</label><input id="pr-rate" data-path="proj.rate" data-num="1" inputmode="decimal" class="num" value="'+esc(P.rate)+'"></div></div>'+
-      projChart(P)+
-      '<div class="plegend"><span><i style="background:var(--c-cafe)"></i>Закрыть всё сейчас</span><span><i style="background:var(--accent)"></i>Платить рассрочки</span><span><i class="dash"></i>…минус остаток рассрочек</span>'+(Number(cfg.goal&&cfg.goal.amount)?'<span><i class="goal"></i>цель</span>':'')+'</div>'+
-      '<div class="scen"><div><div class="label" style="color:var(--c-cafe)">Закрыть всё сейчас</div><div class="v num">'+money(e.A)+'</div><small>Сразу после погашения на счетах останется '+money(P.S0-P.debt0)+'. Через год долгов ноль.</small></div>'+
-      '<div><div class="label" style="color:var(--accent)">Платить рассрочки</div><div class="v num">'+money(e.B)+'</div><small>Ещё будешь должен '+money(e.B-e.Bn)+'. Чистыми '+money(e.Bn)+'.</small></div></div>'+
-      '<p class="small" style="margin:12px 0 0">'+(Math.abs(diff)<1000?'Разницы почти нет.':(diff>0?'Платить рассрочки выгоднее на <b class="num">'+money(diff)+'</b> — это проценты по депозиту на деньги, которые не ушли на досрочное погашение.':'Закрыть сейчас выгоднее на <b class="num">'+money(-diff)+'</b>.'))+'</p>'+
-      '<p class="small muted" style="margin:6px 0 0">Прогноз верен, только если на жизнь уходит столько, сколько указано выше. Поставь реальную цифру — увидишь, как меняется год. Возвраты долгов сюда не входят.</p></section>';
-  }
-
-  // чистая позиция
-  h+='<section class="card"><div class="sec-h"><h2>Если всё вернут и всё выплатить</h2></div>'+
-    '<div class="sum"><span>Деньги сейчас</span><b class="num">'+money(total)+'</b></div>'+
-    '<div class="sum"><span>Тебе должны</span><b class="num" style="color:var(--good)">+'+money(owed)+'</b></div>'+
-    '<div class="sum"><span>Осталось по кредитам</span><b class="num" style="color:var(--bad)">−'+money(debt)+'</b></div>'+
-    '<div class="sum total"><span>Чистыми</span><span class="num">'+money(total+owed-debt)+'</span></div></section>';
-
-  // мне должны
-  h+='<section class="card"><div class="sec-h"><h2>Тебе должны</h2><button type="button" class="btn" data-act="owedadd">Добавить</button></div><div>';
-  if(!(cfg.owed||[]).length) h+='<div class="note">Никто не должен. Если дашь кому-то в долг — запиши сюда, чтобы не забыть.</div>';
-  (cfg.owed||[]).forEach((o,i)=>{
-    h+='<div class="chk"><button type="button" class="tick'+(o.returned?' on':'')+'" data-act="owedtoggle" data-i="'+i+'" aria-pressed="'+!!o.returned+'" aria-label="Вернули: '+esc(o.name)+'">'+(o.returned?CHECK:'')+'</button>'+
-      '<div class="t"><b'+(o.returned?' style="text-decoration:line-through;color:var(--muted)"':'')+'>'+esc(o.name)+'</b><small>'+(o.returned?'вернули '+(o.returnedAt?dLabel(o.returnedAt):''):'ждёшь возврата')+'</small></div><div class="a num">'+money(o.amount)+'</div><button type="button" class="x" data-act="owedrm" data-i="'+i+'" aria-label="Удалить">×</button></div>';
-  });
-  h+='</div></section>';
-
-  // кредиты
+  // 3. Рассрочки
   const cr=cfg.credits||[];
   if(cr.length){
     const months=[]; let mm=cm; for(let i=0;i<24;i++){ const s=cr.reduce((a,c)=>a+creditFor(c,mm),0); if(s<=0&&i>0) break; months.push({m:mm,s}); mm=addM(mm,1); }
-    h+='<section class="card"><div class="sec-h"><h2>Кредиты и рассрочки</h2><span class="small muted num">осталось '+money(debt)+'</span></div>'+creditChart(months)+'<div style="margin-top:8px">';
+    h+='<section class="card"><div class="sec-h"><h2>Рассрочки</h2><span class="small muted num">осталось '+money(debt)+'</span></div>'+creditChart(months)+'<div style="margin-top:8px">';
     cr.slice().sort((a,b)=>(creditEnd(a)||'').localeCompare(creditEnd(b)||'')).forEach(c=>{
       const now=creditFor(c,cm), end=creditEnd(c);
-      h+='<div class="chk"><div class="t"><b>'+esc(c.name)+'</b><small>'+(end?'последний платёж — '+mShort(end):'')+' · осталось '+money(creditRemaining(c,cm))+'</small></div><div class="a num">'+money(now)+'<small class="muted" style="font-weight:500">/мес</small></div></div>';
+      h+='<div class="chk"><div class="t"><b>'+esc(c.name)+'</b><small>'+(end?'последний — '+mShort(end)+' '+end.slice(0,4):'')+' · осталось '+money(creditLeft(c,cm))+'</small></div><div class="a num">'+money(now)+'<small class="muted" style="font-weight:500">/мес</small></div></div>';
     });
     h+='</div></section>';
   }
 
-  // история накоплений
+  // 4. Хочу купить — отдельный экран, отсюда
+  const wl=cfg.wish||[];
+  h+='<a class="card linkcard" href="#wish"><div class="t"><b>Хочу купить</b><small>'+(wl.length?wl.length+' '+plural(wl.length,'вещь','вещи','вещей')+' на '+money(wl.reduce((s,w)=>s+Number(w.price||0),0))+' · проверить, хватит ли':'Проверить, хватит ли денег на покупку')+'</small></div></a>';
+
+  // 5. Прогноз — свёрнут, это не для каждого дня
+  if((cfg.incomes||[]).length){
+    const P=projection(), e=P.pts[P.pts.length-1], endM=e.m, diff=e.Bn-e.A;
+    h+='<details class="card" id="projd"'+(projOpen?' open':'')+'><summary><h2>Прогноз на год</h2><span class="small muted num">~'+money(e.B)+' к '+esc(mShort(endM))+' '+endM.slice(0,4)+'</span></summary>'+
+      '<div class="two" style="margin-bottom:6px"><div class="field"><label for="pr-living">На жизнь в месяц</label><input id="pr-living" data-path="proj.living" data-num="1" inputmode="numeric" class="num" value="'+esc(nf.format(P.living))+'"></div>'+
+      '<div class="field"><label for="pr-rate">Ставка депозита, %</label><input id="pr-rate" data-path="proj.rate" data-num="1" inputmode="decimal" class="num" value="'+esc(P.rate)+'"></div></div>'+
+      '<p class="small muted" style="margin:0 0 12px">'+esc(P.livingSrc)+'</p>'+
+      projChart(P)+
+      '<div class="plegend"><span><i style="background:var(--c-cafe)"></i>Закрыть всё сейчас</span><span><i style="background:var(--accent)"></i>Платить рассрочки</span><span><i class="dash"></i>…минус остаток рассрочек</span>'+(g?'<span><i class="goal"></i>цель</span>':'')+'</div>'+
+      '<div class="scen"><div><div class="label" style="color:var(--c-cafe)">Закрыть всё сейчас</div><div class="v num">'+money(e.A)+'</div><small>Сразу после погашения на счетах останется '+money(P.S0-P.debt0)+'.</small></div>'+
+      '<div><div class="label" style="color:var(--accent)">Платить рассрочки</div><div class="v num">'+money(e.B)+'</div><small>Ещё будешь должен '+money(e.B-e.Bn)+'. Чистыми '+money(e.Bn)+'.</small></div></div>'+
+      '<p class="small" style="margin:12px 0 0">'+(Math.abs(diff)<1000?'Разницы почти нет.':(diff>0?'Платить рассрочки выгоднее на <b class="num">'+money(diff)+'</b> — проценты по депозиту на деньги, которые не ушли на досрочное погашение.':'Закрыть сейчас выгоднее на <b class="num">'+money(-diff)+'</b>.'))+'</p></details>';
+  }
+
+  // 6. История балансов
   const sn=Object.values(snapMap).sort((a,b)=>(a.id||'').localeCompare(b.id||''));
   h+='<section class="card"><div class="sec-h"><h2>Как растут накопления</h2></div>';
   if(sn.length<2) h+='<div class="note">Первая точка сохранена'+(sn[0]?' ('+mLabel(sn[0].id).toLowerCase()+')':'')+'. Обновляй балансы раз в месяц, после зарплаты — и здесь будет видно, растёт депозит или тает.</div>';
@@ -651,28 +694,39 @@ function vMoney(){
     h+='<div class="chk"><div class="t"><b>'+esc(mLabel(s.id))+'</b><small class="num">депозит '+money(s.freedom)+' · копилка '+money(s.piggy)+'</small></div><div class="a num">'+money(tot)+(pt!=null?'<br><small style="color:var(--'+(tot>=pt?'good':'bad')+')">'+(tot>=pt?'+':'−')+money(Math.abs(tot-pt))+'</small>':'')+'</div></div>';
   });
   h+='</section>';
-
-  h+='<section class="card"><div class="sec-h"><h2>Резервная копия</h2></div><p class="small muted" style="margin:0 0 10px">Все записи хранятся только на этом телефоне. Раз в месяц скачивай копию — если браузер почистит данные, её можно будет загрузить обратно.</p><div class="row" style="flex-wrap:wrap"><button type="button" class="btn" data-act="exportjson">Скачать копию</button><label class="btn" for="restore-file" style="cursor:pointer">Загрузить копию</label><input id="restore-file" type="file" accept=".json,application/json" hidden><button type="button" class="btn" data-act="exportcsv">Траты месяца в CSV</button></div></section>';
   return h;
+}
+let projOpen=false;
+document.addEventListener('toggle',e=>{ if(e.target && e.target.id==='projd') projOpen=e.target.open; },true);
+/* Сколько реально уходит на жизнь: среднее по последним месяцам с записями (текущий — если он почти закончился) */
+function actualLiving(){
+  const cm=curM(), ms=[addM(cm,-1),addM(cm,-2),addM(cm,-3)];
+  if(new Date().getDate()>=25) ms.unshift(cm);
+  const vals=ms.map(m=>{ const S=stats(m); return S.varSpent+S.healthSpent; }).filter(v=>v>0);
+  return vals.length?{v:vals.reduce((s,v)=>s+v,0)/vals.length,n:vals.length}:null;
 }
 function projection(){
   const p=cfg.proj||{}, cm=curM(), S=stats(cm);
   const rate = (p.rate!=null && p.rate!=='') ? Number(p.rate) : 15;
-  const living = (p.living!=null && p.living!=='' && Number(p.living)>0) ? Number(p.living) : S.varPlan+S.healthPlan;
+  const AL=actualLiving(); let living, livingSrc;
+  if(p.living!=null && p.living!=='' && Number(p.living)>0){ living=Number(p.living); livingSrc='Цифру на жизнь ты задал сам.'+(AL?' По факту выходит ~'+money(AL.v)+' в месяц.':''); }
+  else if(AL){ living=Math.round(AL.v/1000)*1000; livingSrc='Взял по факту: сколько реально ушло на жизнь и здоровье'+(AL.n>1?' (среднее за '+AL.n+' мес.)':'')+'. Лимиты в «Плане» — '+money(S.varPlan+S.healthPlan)+'.'; }
+  else { living=S.varPlan+S.healthPlan; livingSrc='Пока по лимитам из «Плана» — реальных трат ещё мало.'; }
   const b=cfg.bal||{}, S0=Number(b.freedom||0)+Number(b.piggy||0)+Number(b.card||0);
   const fixed=(cfg.fixed||[]).reduce((s,f)=>s+Number(f.amount||0),0);
   const debtFrom = m => (cfg.credits||[]).reduce((s,c)=>s+creditRemaining(c,m),0);
-  const debt0=debtFrom(cm), k=1+rate/1200;
-  let A=S0-debt0, B=S0; const pts=[{m:cm,A,B,Bn:B-debt0}];
+  const st = new Date().getDate()>=25 ? addM(cm,1) : cm;
+  const debt0=debtFrom(st), k=1+rate/1200;
+  let A=S0-debt0, B=S0; const pts=[{m:st,A,B,Bn:B-debt0}];
   for(let i=0;i<12;i++){
-    const m=addM(cm,i);
+    const m=addM(st,i);
     const inc=(cfg.incomes||[]).reduce((s,x)=>s+incomeExpected(x,m),0);
     const net=inc-fixed-living;
     const cr=(cfg.credits||[]).reduce((s,c)=>s+creditFor(c,m),0);
     A=A*k+net; B=B*k+net-cr;
     const nm=addM(m,1); pts.push({m:nm,A,B,Bn:B-debtFrom(nm)});
   }
-  return {pts,rate,living,S0,debt0};
+  return {pts,rate,living,livingSrc,S0,debt0};
 }
 function projChart(P){
   const W=560,H=220,pl=52,pr=12,pt=12,pb=24, pts=P.pts, goal=Number(cfg.goal&&cfg.goal.amount||0);
@@ -731,10 +785,10 @@ function vPlan(){
 
   h+='<section class="card"><div class="sec-h"><h2>Лимиты на жизнь</h2><span class="small muted num">'+money(S.varPlan)+'</span></div><div class="pgrid" style="grid-template-columns:minmax(0,1fr) 130px">';
   EXP.filter(c=>!OWN.has(c.id)).forEach(c=>{ h+='<label for="lim-'+c.id+'" class="row" style="gap:8px">'+catDot(c.id)+esc(c.name)+'</label><input id="lim-'+c.id+'" data-path="limits.'+c.id+'" data-num="1" inputmode="numeric" class="num" placeholder="0" value="'+esc(L[c.id]||'')+'">'; });
-  h+='</div><p class="small muted" style="margin:10px 0 0">Где стоит 0 — траты в этой категории попадут в «Вне плана». Так проще увидеть, куда утекает.</p></section>';
+  h+='</div><p class="small muted" style="margin:10px 0 0">Где пусто — категория считается «без лимита»: траты всё равно идут в общий итог «На жизнь» и подсвечиваются на главном экране.</p></section>';
 
   h+='<section class="card"><div class="sec-h"><h2>Резерв на здоровье</h2></div><div class="pgrid" style="grid-template-columns:minmax(0,1fr) 130px"><label for="lim-health" class="row" style="gap:8px">'+catDot('health')+'В месяц, примерно</label><input id="lim-health" data-path="limits.health" data-num="1" inputmode="numeric" class="num" placeholder="0" value="'+esc(L.health||'')+'"></div>'+
-    '<p class="small muted" style="margin:10px 0 0">Врачи, лекарства, анализы. Это не лимит, а честная оценка: на статус не влияет, но вычитается из «Остаётся отложить» и из прогноза на год.</p></section>';
+    '<p class="small muted" style="margin:10px 0 0">Врачи, лекарства, анализы. Не лимит, а оценка: на вердикт не влияет, но вычитается из «Остаётся отложить».</p></section>';
 
   h+='<section class="card"><div class="sec-h"><h2>Обязательные</h2><button type="button" class="btn" data-act="addrow" data-list="fixed">Добавить</button></div><div class="pgrid"><span class="hd">Что</span><span class="hd">Сумма</span><span></span>';
   (cfg.fixed||[]).forEach((r,i)=>{ h+='<input id="fx-n-'+i+'" data-path="fixed.'+i+'.name" value="'+esc(r.name)+'" aria-label="Название"><input id="fx-a-'+i+'" data-path="fixed.'+i+'.amount" data-num="1" inputmode="numeric" class="num" value="'+esc(r.amount)+'" aria-label="Сумма"><button type="button" class="x" data-act="rmrow" data-list="fixed" data-i="'+i+'" aria-label="Удалить">×</button>'; });
@@ -753,6 +807,7 @@ function vPlan(){
   h+='</div><p class="small muted" style="margin:8px 0 0">«Ещё мес.» — сколько платежей осталось, считая текущий месяц.</p></section>';
 
   h+='<section class="card"><div class="sec-h"><h2>Цель накоплений</h2></div><div class="pgrid" style="grid-template-columns:minmax(0,1fr) 150px"><label for="goal-a">Хочу на депозите + в копилке</label><input id="goal-a" data-path="goal.amount" data-num="1" inputmode="numeric" class="num" value="'+esc(cfg.goal&&cfg.goal.amount||'')+'"></div></section>';
+  h+='<section class="card"><div class="sec-h"><h2>Резервная копия</h2></div><p class="small muted" style="margin:0 0 10px">'+(store.mode==='db'?'Записи хранятся в облаке, но копия раз в месяц не помешает.':'Все записи хранятся только на этом телефоне. Раз в месяц скачивай копию — если браузер почистит данные, её можно будет загрузить обратно.')+'</p><div class="row" style="flex-wrap:wrap"><button type="button" class="btn" data-act="exportjson">Скачать копию</button><label class="btn" for="restore-file" style="cursor:pointer">Загрузить копию</label><input id="restore-file" type="file" accept=".json,application/json" hidden><button type="button" class="btn" data-act="exportcsv">Траты месяца в CSV</button></div></section>';
   return h;
 }
 
@@ -794,7 +849,7 @@ function vWish(){
   else if(target && endAfter<target) V={cls:'warn',state:'Можно, но',h:'Копилка просядет',p:'К концу месяца на карте и в копилке будет '+money(endAfter)+' — до '+money(target)+' не хватит '+money(target-endAfter)+'.'};
   else V={cls:'good',state:'Можно брать',h:'Хватает',p:'После покупки и всех платежей месяца на карте и в копилке останется '+money(endAfter)+(target?', копилка останется полной.':'.')};
 
-  let h='<section class="verdict '+V.cls+'"><div class="state"><i class="dot"></i>'+esc(V.state)+'</div><h1>'+esc(V.h)+'</h1><p>'+esc(V.p)+'</p>';
+  let h='<a class="back" href="#money">‹ Деньги</a><section class="verdict '+V.cls+'"><div class="state"><i class="dot"></i>'+esc(V.state)+'</div><h1>'+esc(V.h)+'</h1><p>'+esc(V.p)+'</p>';
   if(sel.length) h+='<div class="perday"><span class="pill">Выбрано <b class="num">'+sel.length+'</b> на <b class="num">'+money(sum)+'</b></span>'+(perDay>0?'<span class="pill num">≈ '+Math.round(sum/perDay)+' дн. трат на жизнь</span>':'')+'</div>';
   h+='</section>';
 
@@ -806,7 +861,7 @@ function vWish(){
       '<div class="sum total"><span>К концу месяца</span><span class="num" style="color:var(--'+(endAfter<0?'bad':(target&&endAfter<target?'warn':'good'))+')">'+money(endAfter)+'</span></div>'+
       (target?'<div class="small muted" style="margin-top:6px">Без покупки было бы '+money(end)+'. Цель копилки — '+money(target)+'.</div>':'')+
       (sum?'<div class="note" style="margin-top:12px">Через год накоплений будет меньше примерно на <b class="num" style="color:var(--ink)">'+money(yearLoss)+'</b> — сама покупка плюс проценты, которые эти деньги не заработают.</div>':'')+
-      '<p class="small muted" style="margin:10px 0 0">Считаю от балансов на '+(b.updated?dLabel(b.updated):'—')+' плюс всё, что записано после. Если давно не обновлял — обнови во вкладке «Накопления».</p></section>';
+      '<p class="small muted" style="margin:10px 0 0">Считаю от балансов на '+(b.updated?dLabel(b.updated):'—')+' плюс всё, что записано после. Если давно не обновлял — обнови во вкладке «Деньги».</p></section>';
   }
 
   h+='<section class="card"><div class="sec-h"><h2>Хочу</h2><span class="small muted num">'+(items.length?'всего '+money(items.reduce((s,w)=>s+Number(w.price||0),0)):'')+'</span></div><div>';
@@ -821,7 +876,7 @@ function vWish(){
   return h;
 }
 function vImport(){
-  let h='<section class="card stack" style="gap:12px"><div><h2 style="font-size:16px">Загрузить выписку</h2><p class="small muted" style="margin:6px 0 0">Раз в месяц: в Kaspi открой выписку по карте за месяц, выдели весь текст и вставь сюда. Подойдёт и CSV-файл из любого банка. Траты сами разложатся по категориям — проверь и поправь, где нужно.</p></div>'+
+  let h='<a class="back" href="#history">‹ Операции</a><section class="card stack" style="gap:12px"><div><h2 style="font-size:16px">Загрузить выписку</h2><p class="small muted" style="margin:6px 0 0">Раз в месяц: в Kaspi открой выписку по карте за месяц, выдели весь текст и вставь сюда. Подойдёт и CSV-файл из любого банка. Траты сами разложатся по категориям — проверь и поправь, где нужно.</p></div>'+
     '<textarea id="imp-text" placeholder="04.11.26   - 2 990,00 ₸   Покупки   MAGNUM&#10;03.11.26   + 7 000,00 ₸   Пополнение   С Kaspi Gold&#10;03.11.26   - 1 450,00 ₸   Покупки   Yandex Go"></textarea>'+
     '<div class="row" style="flex-wrap:wrap"><label class="btn" for="imp-file" style="cursor:pointer">Выбрать файл</label><input id="imp-file" type="file" accept=".csv,.txt,text/csv,text/plain" hidden><button type="button" class="btn primary" data-act="parse">Разобрать</button></div></section>';
   if(importRows.length){
@@ -951,6 +1006,7 @@ document.addEventListener('click',async e=>{
   else if(act==='deltx'){ const id=sheetState.id; closeSheet(); store.delTx(id); toast('Удалено'); }
   else if(act==='edit'){ const t=txMap[b.dataset.id]; if(t) txSheet(t); }
   else if(act==='hf'){ histFilter=b.dataset.f; render(); }
+  else if(act==='catgo'){ histFilter=b.dataset.c; location.hash='#history'; }
   else if(act==='fxtoggle'){
     const id='fx_'+viewM+'_'+b.dataset.id;
     if(txMap[id]) store.delTx(id);
